@@ -1,0 +1,9 @@
+// uart_tx.mem : UART transmit, 8 data bits, no parity (prog_rom: prog = 0, nine = 0)
+// config: out_base=0 out_count=1 side_base=0 out_shift_right=1 pins_init=01 pindirs_init=01
+//         wrap 0..3 = 1 stop bit, wrap 0..4 = 2 stop bits     clkdiv = 100 MHz / (8 * baud)
+// host writes TX word = {parity, data[7:0]}
+9FA0  // 0: pull block      side 1 [7] ; wait for a word; line high = stop bit / idle
+D727  // 1: set x, 7        side 0 [7] ; start bit (line low), X counts 8 bits
+6001  // 2: out pins, 1                ; next bit (LSB first) onto the line
+0642  // 3: jmp x-- 2              [6] ; 1 + 7 ticks per bit, loop until X = 0
+FF00  // 4: nop             side 1 [7] ; second stop bit (only reached when wrap_top = 4)

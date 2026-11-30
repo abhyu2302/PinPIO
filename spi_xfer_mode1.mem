@@ -1,0 +1,11 @@
+// spi_xfer_mode1.mem : SPI full-duplex transfer, mode 1 (CPOL=0 CPHA=1) (prog_rom: prog = 3)
+// config: as spi_tx plus in_base=4 (MISO) in_shift_right=0   wrap 0..7
+// host writes TX word = {byte[7:0], 24'b0}, reads RX word [7:0] = byte from the slave
+90A0  // 0: pull block      side 0     ; wait for a word, SCK at idle level
+C000  // 1: set pins, 0b00             ; CS = 0
+C047  // 2: set y, 7                   ; Y counts 8 bits
+7901  // 3: out pins, 1     side 1 [1] ; next bit (MSB first) onto MOSI
+5001  // 4: in pins, 1      side 0     ; sampling edge of SCK: read MISO
+1083  // 5: jmp y-- 3       side 0     ; loop 8 times
+D002  // 6: set pins, 0b10  side 0     ; CS = 1, SCK back to idle
+8000  // 7: push noblock               ; the byte read -> RX FIFO

@@ -1,0 +1,27 @@
+# Vivado project and run outputs (recreate with create_project.tcl)
+vivado_pinpio/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+webtalk*
+usage_statistics_webtalk.*
+
+# Icarus Verilog outputs
+sim_out/
+*.vvp
+*.vcd
+*.fst
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

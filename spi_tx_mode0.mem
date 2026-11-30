@@ -1,0 +1,15 @@
+// spi_tx_mode0.mem : SPI transmit with D/C line, mode 0 (CPOL=0 CPHA=0) (prog_rom: prog = 2)
+// config: out_base=0 out_count=1 side_base=1 set_base=2 set_count=2 out_shift_right=0
+//         pins_init: CS=1, SCK=CPOL   pindirs_init=0F   wrap 0..9   SCK = 100 MHz / (4 * clkdiv)
+// pins: 0 = MOSI, 1 = SCK, 2 = D/C, 3 = CS
+// host writes TX word = {dc, byte[7:0], 23'b0}   (dc: 0 = command, 1 = data)
+90A0  // 0: pull block      side 0     ; wait for a word, SCK at idle level
+6021  // 1: out x, 1                   ; first bit of the word = D/C flag -> X
+0025  // 2: jmp !x 5                   ; X = 0: it is a command
+C001  // 3: set pins, 0b01             ; data:    D/C = 1, CS = 0
+0006  // 4: jmp 6
+C000  // 5: set pins, 0b00             ; command: D/C = 0, CS = 0
+C047  // 6: set y, 7                   ; Y counts 8 bits
+7101  // 7: out pins, 1     side 0 [1] ; next bit (MSB first) onto MOSI
+1987  // 8: jmp y-- 7       side 1 [1] ; sampling edge of SCK, loop 8 times
+D002  // 9: set pins, 0b10  side 0     ; CS = 1, SCK back to idle

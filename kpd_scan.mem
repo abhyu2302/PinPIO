@@ -1,0 +1,14 @@
+// kpd_scan.mem : Pmod KYPD 4x4 matrix scan (v7, rtl/kpd_prog.v)
+// config: set_base=0 set_count=4 (pins 0..3 = Pmod 1..4 = COL4..COL1) in_base=4 (Pmod 7..10 = ROW4..ROW1)
+//         in_shift_right=0  wrap 0..8  pins_init=0F pindirs_init=0F  clkdiv = 25,000 (11 ms per scan)
+// pushes one 16-bit snapshot per scan, 0 = key pressed: [15:12] col1 (1 4 7 0) [11:8] col2 (2 5 8 F)
+//                                                        [7:4] col3 (3 6 9 E)  [3:0] col4 (A B C D)
+C707  // 0: set pins, 0b0111 [7]  ; COL1 low, settle
+4004  // 1: in pins, 4             ; rows -> ISR
+C70B  // 2: set pins, 0b1011 [7]  ; COL2 low
+4004  // 3: in pins, 4
+C70D  // 4: set pins, 0b1101 [7]  ; COL3 low
+4004  // 5: in pins, 4
+C70E  // 6: set pins, 0b1110 [7]  ; COL4 low
+4004  // 7: in pins, 4
+8700  // 8: push noblock [7]       ; snapshot -> RX FIFO
