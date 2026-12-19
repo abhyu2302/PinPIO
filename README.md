@@ -2,7 +2,7 @@
 
 **A programmable protocol emulator on FPGA: one engine design that becomes a UART, an SPI master or a keypad scanner on any Pmod header, chosen at run time.**
 
-[![Simulate](https://github.com/abhyu2302/pinpio/actions/workflows/simulate.yml/badge.svg)](https://github.com/abhyu2302/pinpio/actions/workflows/simulate.yml)
+[![Simulate](https://github.com/abhyu2302/PinPIO/actions/workflows/simulate.yml/badge.svg)](https://github.com/abhyu2302/PinPIO/actions/workflows/simulate.yml)
 ![Verilog-2005](https://img.shields.io/badge/HDL-Verilog--2005-blue)
 ![Board](https://img.shields.io/badge/board-ZedBoard%20XC7Z020-orange)
 ![No IP](https://img.shields.io/badge/IP%20cores-none-brightgreen)
